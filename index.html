@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes équipes Pokémon</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0a0a12;--panel:#141424;--line:#2a2a44;--txt:#e8e8f4;--mut:#8a8aa8;--red:#e63946;--gold:#ffd24a;--gold2:#b8860b}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1a1030 0,var(--bg) 60%) fixed;color:var(--txt);font-family:'Rajdhani',system-ui,sans-serif;font-size:17px}
+h1,h2,.px{font-family:'Press Start 2P',monospace;font-weight:400}
+header{text-align:center;padding:40px 16px 10px}
+h1{font-size:clamp(18px,4.5vw,34px);margin:0 0 12px;color:var(--red);text-shadow:0 0 18px #e6394688,3px 3px 0 #000;line-height:1.4}
+header p{margin:0;color:var(--mut)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#0a0a12ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav a{flex:none;font-family:'Press Start 2P',monospace;font-size:11px;color:var(--txt);text-decoration:none;border:2px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--panel)}
+nav a:hover{border-color:var(--red);color:var(--red)}
+main{max-width:1150px;margin:0 auto;padding:16px}
+#hero{margin:18px 0 30px;padding:20px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,#2a210a,#14110a);box-shadow:0 0 40px #ffd24a33}
+.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
+.hc{text-align:center;text-decoration:none;color:var(--gold);padding:6px;border-radius:12px;border:1px solid var(--gold2)}
+.hc b{display:block;font-size:15px}.hc small{color:var(--mut)}
+#hero .px{font-size:11px;color:var(--gold);line-height:1.8}
+#hero b{display:block;font-size:24px;color:#fff;margin-top:6px;font-family:'Rajdhani';letter-spacing:1px}
+#hero svg{width:110px;height:110px}
+section{margin:34px 0}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-left:6px solid var(--red);padding-left:12px;margin-bottom:14px}
+.gh h2{font-size:15px;margin:0;line-height:1.5}
+.gh span{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{position:relative;background:linear-gradient(160deg,var(--panel),#0e0e1a);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--c)}
+.art{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:12px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%);overflow:hidden}
+.art svg,.art img{width:88%;height:88%;object-fit:contain}
+.art img{position:absolute;inset:6%;width:88%;height:88%;filter:drop-shadow(0 6px 8px #000a)}
+.card input[type=text]{width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px dashed var(--line);color:var(--txt);text-align:center;font:700 18px 'Rajdhani',sans-serif;padding:3px}
+.card input:focus{outline:0;border-color:var(--c)}
+.row{display:flex;gap:6px;margin-top:8px;align-items:center;justify-content:center}
+select,.btn{background:#0a0a12;color:var(--txt);border:1px solid var(--line);border-radius:6px;font:600 13px 'Rajdhani',sans-serif;padding:5px 6px;cursor:pointer}
+.btn:hover{border-color:var(--c)}
+.star{position:absolute;top:8px;right:10px;font-size:24px;background:none;border:0;color:#555;cursor:pointer;line-height:1;z-index:2}
+.star:hover{color:var(--gold)}
+.fav{border-color:var(--gold);background:linear-gradient(160deg,#3a2c08,#17120a);box-shadow:0 0 0 1px var(--gold2),0 0 28px #ffd24a66;overflow:hidden}
+.fav::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffe9a066 50%,transparent 65%);transform:translateX(-120%);animation:sh 3.2s infinite;pointer-events:none}
+@keyframes sh{to{transform:translateX(120%)}}
+.fav .star{color:var(--gold);text-shadow:0 0 10px var(--gold)}
+.fav::before{content:"♛ FAVORI";position:absolute;top:10px;left:10px;font:9px 'Press Start 2P',monospace;color:var(--gold);z-index:2}
+.fav input[type=text]{color:var(--gold)}
+footer{text-align:center;color:var(--mut);padding:30px 16px 50px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.fav::after{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>MES ÉQUIPES POKÉMON</h1>
+<p>Une équipe de 6 pour chaque génération · ★ = ton préféré de chaque génération</p>
+</header>
+<nav id="nav"></nav>
+<main>
+<div id="hero"></div>
+<div id="gens"></div>
+</main>
+<footer>Modifie les noms, les types et ajoute tes propres images (bouton 🔗 Image, colle un lien). Tout est sauvegardé dans ton navigateur.</footer>
+
+<script>
+const TYPES={feu:'#f0742c',eau:'#4a90e2',plante:'#5cb85c',électrik:'#f5c518',psy:'#e55a9b',spectre:'#6b5aa8',dragon:'#5b4fd8',acier:'#8aa0b0',roche:'#a89a60',insecte:'#9ab82a',ténèbres:'#5a4a44',combat:'#c23a2e',fée:'#f0a0d0',normal:'#9a9a8a'};
+const G=[
+["Gen 1","Rouge / Bleu","Kanto",[["Dracaufeu","feu"],["Tortank","eau"],["Florizarre","plante"],["Pikachu","électrik"],["Ectoplasma","spectre"],["Dracolosse","dragon"]]],
+["Gen 2","Or / Argent","Johto",[["Typhlosion","feu"],["Aligatueur","eau"],["Mentali","psy"],["Steelix","acier"],["Scarhino","insecte"],["Tyranocif","roche"]]],
+["Gen 3","Rubis / Saphir","Hoenn",[["Jungko","plante"],["Braségali","feu"],["Laggron","eau"],["Gardevoir","psy"],["Drattak","dragon"],["Métalosse","acier"]]],
+["Gen 4","Diamant / Perle","Sinnoh",[["Torterra","plante"],["Simiabraz","feu"],["Pingoléon","eau"],["Lucario","combat"],["Carchacrok","dragon"],["Luxray","électrik"]]],
+["Gen 5","Noir / Blanc","Unys",[["Roitiflam","feu"],["Hydragon","dragon"],["Crocorible","ténèbres"],["Cobaltium","combat"],["Reshiram","dragon"],["Zoroark","ténèbres"]]],
+["Gen 6","X / Y","Kalos",[["Amphinobi","eau"],["Goupelin","psy"],["Nymphali","fée"],["Gardevoir","fée"],["Gaulet","normal"],["Dragalgue","dragon"]]],
+["Gen 7","Soleil / Lune","Alola",[["Archéduc","plante"],["Félinferno","feu"],["Oratoria","eau"],["Mimiqui","spectre"],["Lougaroc","roche"],["Magearna","acier"]]],
+["Gen 8","Épée / Bouclier","Galar",[["Pyrobut","feu"],["Intélleon","eau"],["Gorythmic","plante"],["Morpeko","électrik"],["Drakpult","dragon"],["Zacian","fée"]]],
+["Gen 9","Écarlate / Violet","Paldea",[["Miascarade","plante"],["Skelokrok","feu"],["Palmaval","eau"],["Pohmarmotte","électrik"],["Terrakium","combat"],["Koraidon","combat"]]]
+];
+let S={fav:{},d:{}};
+try{const r=localStorage.getItem('pk-teams');if(r)S=JSON.parse(r);if(!S.fav||typeof S.fav!=='object')S.fav={};if(!S.d)S.d={}}catch(e){}
+const favOf=g=>S.fav[g]??0;
+const save=()=>{try{localStorage.setItem('pk-teams',JSON.stringify(S))}catch(e){}};
+const get=(g,i)=>{const k=g+'-'+i,b=G[g][3][i];return Object.assign({n:b[0],t:b[1],img:''},S.d[k]||{})};
+const set=(g,i,v)=>{const k=g+'-'+i;S.d[k]=Object.assign(S.d[k]||{},v);save()};
+function orb(p,c){const l=(p.n||'?').trim()[0]||'?';
+return `<svg viewBox="0 0 100 100"><defs><radialGradient id="r${c.replace('#','')}" cx="35%" cy="30%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>
+<circle cx="50" cy="50" r="44" fill="url(#r${c.replace('#','')})" stroke="#000" stroke-width="4"/>
+<path d="M6 50h88" stroke="#000" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="#fff" stroke="#000" stroke-width="5"/>
+<text x="50" y="57" text-anchor="middle" font-family="Press Start 2P,monospace" font-size="16" fill="#000">${l.toUpperCase()}</text></svg>`}
+function art(p){const c=TYPES[p.t]||'#999';return orb(p,c)+(p.img?`<img src="${p.img.replace(/"/g,'&quot;')}" alt="${p.n}" referrerpolicy="no-referrer" onerror="this.remove()">`:'')}
+function render(){
+const nav=document.getElementById('nav'),root=document.getElementById('gens');
+nav.innerHTML=G.map((g,i)=>`<a href="#gen${i+1}">${i+1}</a>`).join('');
+root.innerHTML=G.map((g,gi)=>`<section id="gen${gi+1}"><div class="gh"><h2>${g[0]}</h2><span>${g[1]} · ${g[2]}</span></div><div class="grid">`+
+[0,1,2,3,4,5].map(i=>{const p=get(gi,i),c=TYPES[p.t]||'#999',f=favOf(gi)===i;
+return `<div class="card${f?' fav':''}" style="--c:${c}" data-g="${gi}" data-i="${i}">
+<button class="star" title="Préféré de cette génération" data-a="fav">★</button>
+<div class="art">${art(p)}</div>
+<input type="text" value="${p.n.replace(/"/g,'&quot;')}" maxlength="20" data-a="name" aria-label="Nom">
+<div class="row"><select data-a="type" aria-label="Type">${Object.keys(TYPES).map(t=>`<option${t===p.t?' selected':''}>${t}</option>`).join('')}</select>
+<button class="btn" title="Coller un lien d’image" data-a="img">🔗 Image</button></div></div>`}).join('')+`</div></section>`).join('');
+const h=document.getElementById('hero');h.style.display='block';
+h.innerHTML='<div class="px" style="text-align:center;margin-bottom:14px">♛ MES 9 PRÉFÉRÉS</div><div class="hf">'+G.map((g,gi)=>{const p=get(gi,favOf(gi));return `<a href="#gen${gi+1}" class="hc"><div class="art" style="background:none">${art(p)}</div><b>${p.n}</b><small>${g[0]}</small></a>`}).join('')+'</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.card');if(!c)return;const g=+c.dataset.g,i=+c.dataset.i;
+if(b.dataset.a==='fav'){S.fav[g]=i;save();render()}
+if(b.dataset.a==='img'){const u=prompt('Colle le lien de l’image (laisse vide pour retirer) :',get(g,i).img);if(u!==null){set(g,i,{img:u.trim()});render()}}});
+document.addEventListener('change',e=>{const t=e.target,c=t.closest('.card');if(!c)return;const g=+c.dataset.g,i=+c.dataset.i;
+if(t.dataset.a==='name'){set(g,i,{n:t.value||'???'});render()}
+if(t.dataset.a==='type'){set(g,i,{t:t.value});render()}});
+render();
+</script>
+</body>
+</html>
